@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Hair Color Studio"
+version = "1.0.0"
+id = "artifacts/hair-color-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24890
+
+[services.development]
+run = "pnpm --filter @workspace/hair-color-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hair-color-app", "run", "build" ]
+publicDir = "artifacts/hair-color-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24890"
+BASE_PATH = "/"
